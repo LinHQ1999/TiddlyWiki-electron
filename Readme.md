@@ -34,8 +34,8 @@
 
 启动时会自动追加以下 Chromium 参数（参考 [Arch Wiki](https://wiki.archlinux.org/title/Chromium)）：
 
-- VA-API 硬件加速：`AcceleratedVideoDecodeLinuxGL`、`AcceleratedVideoEncoder`、`VaapiIgnoreDriverChecks`
-- Vulkan 渲染：`Vulkan`、`DefaultANGLEVulkan`、`VulkanFromANGLE`
+- VA-API 硬件加速：`AcceleratedVideoDecodeLinuxGL`、`AcceleratedVideoDecodeLinuxZeroCopyGL`、`AcceleratedVideoEncoder`
+- 原生 Wayland：`--ozone-platform-hint=auto`
 - GTK4 输入法：`--gtk-version=4`
 
 硬件或驱动不支持时，可通过 `--disable-features` 关闭对应特性。

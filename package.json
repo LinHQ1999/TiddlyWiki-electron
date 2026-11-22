@@ -41,6 +41,10 @@
   "build": {
     "appId": "cn.linhq.td",
     "productName": "td",
+    "electronDownload": {
+      "mirror": "https://npmmirror.com/mirrors/electron/",
+      "customDir": "v{{ version }}"
+    },
     "files": [
       "out"
     ],

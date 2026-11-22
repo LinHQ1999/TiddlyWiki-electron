@@ -22,15 +22,10 @@ export function applyLinuxFlags() {
     .filter(Boolean);
 
   const linuxFeatures = [
-    // VA-API 硬件解码 / 编码
+    // Wayland + GL 下的 VA-API 硬件解码 / 零拷贝 / 编码
     "AcceleratedVideoDecodeLinuxGL",
+    "AcceleratedVideoDecodeLinuxZeroCopyGL",
     "AcceleratedVideoEncoder",
-    "VaapiVideoDecoder",
-    "VaapiIgnoreDriverChecks",
-    // Vulkan 渲染
-    "Vulkan",
-    "DefaultANGLEVulkan",
-    "VulkanFromANGLE",
   ];
 
   for (const feature of linuxFeatures) {
@@ -38,6 +33,14 @@ export function applyLinuxFlags() {
   }
 
   app.commandLine.appendSwitch("enable-features", features.join(","));
+
+  // 原生 Wayland；已显式指定 ozone 平台时不覆盖
+  if (
+    !app.commandLine.hasSwitch("ozone-platform") &&
+    !app.commandLine.hasSwitch("ozone-platform-hint")
+  ) {
+    app.commandLine.appendSwitch("ozone-platform-hint", "auto");
+  }
 
   // GTK4 输入法模块，用于修复 Wayland 下输入法无法使用的问题
   if (!app.commandLine.hasSwitch("gtk-version")) {
