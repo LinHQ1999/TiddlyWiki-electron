@@ -47,5 +47,10 @@ export function applyLinuxFlags() {
     app.commandLine.appendSwitch("gtk-version", "4");
   }
 
+  // 关闭 GPU 光栅化，避免部分驱动下渲染异常
+  if (!app.commandLine.hasSwitch("disable-gpu-rasterization")) {
+    app.commandLine.appendSwitch("disable-gpu-rasterization");
+  }
+
   debug(`Linux 启动参数：enable-features=${features.join(",")}`);
 }
