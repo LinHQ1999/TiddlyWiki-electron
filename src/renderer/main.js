@@ -20,6 +20,7 @@ Alpine.data('searchApp', () => ({
   },
 
   destroy() {
+    clearTimeout(this.debounceTimer)
     this.cancelResult?.()
   },
 
@@ -43,6 +44,8 @@ Alpine.data('searchApp', () => ({
       if (this.text && (input.selectionStart !== 0 || input.selectionEnd !== this.text.length)) {
         input.select()
       } else {
+        clearTimeout(this.debounceTimer)
+        this.debounceTimer = null
         window.SC.search({ type: 'stop' })
       }
     }
